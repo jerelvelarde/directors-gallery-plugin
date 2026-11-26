@@ -1,0 +1,15 @@
+{
+  "name": "directors-gallery",
+  "description": "directors.gallery plugins for Claude Code.",
+  "owner": {
+    "name": "directors.gallery",
+    "url": "https://directors.gallery"
+  },
+  "plugins": [
+    {
+      "name": "directors-gallery",
+      "source": "./directors-gallery",
+      "description": "The directors.gallery library for your agent: launch films taken apart shot by shot, and 63 motion recipes with timings and code."
+    }
+  ]
+}

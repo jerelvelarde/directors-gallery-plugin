@@ -1,0 +1,46 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "directors-gallery",
+  "version": "0.1.0",
+  "description": "The directors.gallery library for your agent: launch films taken apart shot by shot, with their stills, measured structure, story maps and pieces, and 63 motion recipes with timings and code. Plan, reference, time and check your own launch film.",
+  "author": {
+    "name": "directors.gallery",
+    "url": "https://directors.gallery"
+  },
+  "homepage": "https://directors.gallery/docs/mcp",
+  "repository": "https://github.com/jerelvelarde/directors-gallery-plugin",
+  "keywords": [
+    "launch film",
+    "product video",
+    "motion design",
+    "storyboard",
+    "transitions",
+    "remotion",
+    "video"
+  ],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/connect/SKILL.md",
+      "interface": {
+        "displayName": "directors.gallery",
+        "shortDescription": "Launch films, shot by shot",
+        "longDescription": "directors.gallery takes great launch films apart: picture, motion, sound and story, shot by shot. This plugin connects your agent to the members' library and teaches it to use it the way a director would: write the promise and the one moment, find a hook, pick two or three films to study, build a moodboard from their stills, time a transition from a recipe (Remotion, HTML and CSS, or a prompt for a video model), find the sound for a beat, and check the cut list before you render. Every answer credits the film's maker and says how sure it is (measured, read from the frames, inferred or tagged). It needs a directors.gallery member token. The stills are references for your own film: they belong to the films' makers and stay out of anything you publish. The library doesn't tell you what gets views.",
+        "developerName": "directors.gallery",
+        "category": "Creativity",
+        "capabilities": [
+          "Read"
+        ],
+        "websiteURL": "https://directors.gallery",
+        "defaultPrompt": [
+          "When do launch films show the product, and how long is the hook?",
+          "Find a transition for the cut where my product arrives, in Remotion.",
+          "Check my cut list at 30 fps before I render."
+        ],
+        "brandColor": "#5E6E44",
+        "brandColorDark": "#CAD8AA",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

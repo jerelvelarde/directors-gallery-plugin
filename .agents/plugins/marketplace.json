@@ -1,0 +1,20 @@
+{
+  "name": "directors-gallery",
+  "interface": {
+    "displayName": "directors.gallery"
+  },
+  "plugins": [
+    {
+      "name": "directors-gallery",
+      "source": {
+        "source": "local",
+        "path": "./directors-gallery"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity"
+    }
+  ]
+}

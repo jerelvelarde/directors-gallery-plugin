@@ -1,0 +1,28 @@
+{
+  "name": "directors-gallery",
+  "version": "0.1.0",
+  "description": "The directors.gallery library for your agent: launch films taken apart shot by shot, with their stills, measured structure, story maps and pieces, and 63 motion recipes with timings and code. Plan, reference, time and check your own launch film.",
+  "author": {
+    "name": "directors.gallery",
+    "url": "https://directors.gallery"
+  },
+  "homepage": "https://directors.gallery/docs/mcp",
+  "repository": "https://github.com/jerelvelarde/directors-gallery-plugin",
+  "keywords": [
+    "launch film",
+    "product video",
+    "motion design",
+    "storyboard",
+    "transitions",
+    "remotion",
+    "video"
+  ],
+  "userConfig": {
+    "member_token": {
+      "type": "string",
+      "title": "directors.gallery member token",
+      "description": "Sign in at https://directors.gallery/access, then copy the token from the members section of the home page. It lasts as long as your access (30 days).",
+      "sensitive": true
+    }
+  }
+}
