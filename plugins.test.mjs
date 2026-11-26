@@ -189,3 +189,21 @@ test('the ChatGPT and Codex marketplace lists every plugin', () => {
     assert.ok(p.category);
   }
 });
+
+test('the setup command ships with the same version, and the helper path is where it puts itself', () => {
+  const pkg = read(path.join(ROOT, 'package.json'));
+  assert.equal(pkg.name, 'directors-gallery');
+  const cli = fs.readFileSync(path.join(ROOT, pkg.bin['directors-gallery']), 'utf8');
+  assert.match(cli, /^#!\/usr\/bin\/env node/);
+  assert.equal(/const VERSION = '([^']+)'/.exec(cli)?.[1], pkg.version, 'the command prints the package version');
+  for (const dir of plugins) {
+    assert.equal(read(path.join(dir, 'plugin.json')).version, pkg.version, `${path.basename(dir)} is released with the command`);
+    for (const [name, server] of Object.entries(read(path.join(dir, '.mcp.json')).mcpServers)) {
+      if (!server.headersHelper) continue;
+      // Claude Code 2.1 drops a plugin server whose helper has $VAR or ${VAR} in it; a path from ~ works.
+      assert.doesNotMatch(server.headersHelper, /\$/, `${name}: no variables in the helper`);
+      assert.equal(server.headersHelper, 'node ~/.config/directors-gallery/cli.mjs headers', `${name}: the helper is the command's own copy`);
+      assert.match(cli, /path\.join\(os\.homedir\(\), '\.config', 'directors-gallery'\)/, 'the command copies itself to ~/.config/directors-gallery');
+    }
+  }
+});

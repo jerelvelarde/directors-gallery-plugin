@@ -8,20 +8,21 @@ It works in Claude Code, Codex and ChatGPT, and in other clients that load Agent
 
 ## What you need
 
-A member token. Sign in at https://directors.gallery/access; the members section of the home page then shows your
-token. It lasts as long as your access (30 days). The **connect** skill walks you through putting it in your client:
+A membership of the Directors Club (https://directors.gallery/access). Then paste this to your agent:
 
-- **Claude Code** asks for it when you enable the plugin.
-- **Codex** reads it from an environment variable you set (the connect skill has the lines for `~/.codex/config.toml`).
-- **ChatGPT on the web** can't take a member token yet, so you get the skills without the library's tools.
+```text
+Set up directors.gallery for me: run `npx -y directors-gallery@latest setup` and follow what it prints. It waits while I sign in in the browser, so give it up to five minutes. When it's done, ask me what launch film we're making.
+```
 
-Keep the token out of chats, files and repos: it also opens the members' stills and film copies.
+Your browser opens directors.gallery once: sign in and press Allow. The sign-in stays on your computer and renews
+itself, and your agent never sees it. The **connect** skill covers the rest: a machine without a browser, signing in
+without the setup command, and what 401 and 421 mean.
 
 ## What's inside
 
 - `launch-film`: the idea first (the promise, five hooks, what reached people, a turn and a payoff), then seven jobs
   from structure to a checked cut list.
-- `connect`: setting up the token and checking the connection.
+- `connect`: the setup command, signing in, and checking the connection.
 - The `directors-gallery` MCP server: 17 tools to search, look, plan, build and check.
 
 The full guide, with real answers, is at https://directors.gallery/docs/mcp.

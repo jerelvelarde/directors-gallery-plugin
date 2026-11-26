@@ -5,10 +5,25 @@ story. This plugin connects Claude Code, Codex and ChatGPT to the members' libra
 director would: write the promise and the one moment, pick films to study, build a moodboard from their stills, time a
 transition from a recipe, find the sound for a beat, and check the cut list before you render.
 
-It needs a membership of the [Directors Club](https://directors.gallery/access): the library's tools answer only to a
-member token.
+It needs a membership of the [Directors Club](https://directors.gallery/access).
 
-## Install
+## Set it up: paste this to your agent
+
+```text
+Set up directors.gallery for me: run `npx -y directors-gallery@latest setup` and follow what it prints. It waits while I sign in in the browser, so give it up to five minutes. When it's done, ask me what launch film we're making.
+```
+
+The setup command installs this plugin in Claude Code or Codex, opens directors.gallery in your browser once so you can
+sign in and press Allow, and checks that the library answers. The sign-in stays on your computer and renews itself; your
+agent never sees it. On a machine without a browser, `setup --remote` gives your agent a link to send you instead.
+
+```bash
+npx -y directors-gallery@latest status
+```
+
+says whether you're signed in and the library answers. `signout` forgets the sign-in.
+
+## Or install it yourself
 
 ### Claude Code
 
@@ -20,9 +35,8 @@ claude plugin marketplace add jerelvelarde/directors-gallery-plugin
 claude plugin install directors-gallery@directors-gallery
 ```
 
-Claude Code asks for your member token when it enables the plugin, and keeps it in your system's secure storage. Or
-inside Claude Code: `/plugin marketplace add jerelvelarde/directors-gallery-plugin`, then `/plugin install
-directors-gallery@directors-gallery`.
+Then sign in: run the setup command above, or in Claude Code run `/mcp`, pick
+`plugin:directors-gallery:directors-gallery` and **Authenticate**.
 
 ### Codex
 
@@ -34,33 +48,25 @@ codex plugin marketplace add jerelvelarde/directors-gallery-plugin
 codex plugin add directors-gallery@directors-gallery
 ```
 
-That brings the skills. Codex can't take a member token from a plugin yet, so the library's server reads it from an
-environment variable instead: the plugin's **connect** skill has the lines for `~/.codex/config.toml`, or ask Codex to
-"connect directors.gallery".
+```bash
+codex mcp login directors-gallery
+```
 
 ### ChatGPT
 
-The skills work on the web too. ChatGPT signs in to MCP servers with OAuth, which the members' server doesn't offer
-yet, so the library's tools aren't there for now.
-
-## Your member token
-
-Sign in at https://directors.gallery/access. The members section then shows your token. It lasts as long as your
-access, up to 30 days; when it runs out, sign in again and enter the fresh one (in Claude Code: `/plugin`, select
-directors-gallery on the **Installed** tab, **Configure options**).
-
-Keep the token out of chats, files and repos: it also opens the members' stills and film copies.
+Turn on developer mode, then Settings → Apps → Create, with `https://directors.gallery/mcp` and OAuth.
 
 ## What's inside
 
 - **launch-film**: the idea first (the promise, five hooks, what reached people, a turn and a payoff), then seven jobs
   from structure to a checked cut list, and the rules every answer follows: the frames win over the notes, credit the
   maker, keep the stills out of anything you publish, and reach isn't craft.
-- **connect**: getting the token into each client, checking the connection, and what 401 and 421 mean. ChatGPT and
-  Codex run it as the plugin's onboarding.
+- **connect**: running the setup command, signing in without it, and what 401 and 421 mean. ChatGPT and Codex run it as
+  the plugin's onboarding.
 - The `directors-gallery` MCP server at `https://directors.gallery/mcp`: tools to search the films, look at their
   stills, plan a structure, build a move and check a draft. `directors-gallery/skills/launch-film/references/tools.md`
   lists them.
+- The setup command, `cli/directors-gallery.mjs` (the npm package `directors-gallery`, no dependencies).
 
 The full guide, with the library's real answers, is at https://directors.gallery/docs/mcp.
 
@@ -71,17 +77,24 @@ One folder carries both plugin formats over the same `skills/` and `assets/`:
 | File | Read by | Holds |
 |---|---|---|
 | `directors-gallery/plugin.json` | ChatGPT, Codex and other [Agent Plugins](https://agent-plugins.org) 1.0.0 clients | Identity, plus OpenAI's listing under `extensions.com.openai` |
-| `directors-gallery/mcp.json` | the same | The server as `streamable-http` |
-| `directors-gallery/.claude-plugin/plugin.json` | Claude Code | Identity, plus the member token as a sensitive `userConfig` |
-| `directors-gallery/.mcp.json` | Claude Code | The server as `http`, with the token as a bearer header |
+| `directors-gallery/mcp.json` | the same | The server as `streamable-http`; the client signs in with OAuth |
+| `directors-gallery/.claude-plugin/plugin.json` | Claude Code | Identity |
+| `directors-gallery/.mcp.json` | Claude Code | The server as `http`, with a `headersHelper` that reads the setup command's sign-in |
 
 The marketplaces, both named `directors-gallery`, are `.claude-plugin/marketplace.json` (Claude Code) and
 `.agents/plugins/marketplace.json` (ChatGPT and Codex).
 
-Why Codex and ChatGPT can't take the token from the plugin: OpenAI's docs declare a bearer token as
-`extensions["com.openai"].auth` on the server, but Codex 0.166 drops a server declared that way and the Agent Plugins
-schema doesn't allow the block, so `mcp.json` leaves it out. OAuth on the members' server will remove the token step
-in every client.
+How the sign-in reaches each client:
+
+- **Claude Code:** the setup command signs in with OAuth 2.1 (Dynamic Client Registration, PKCE, a loopback redirect)
+  and keeps the tokens in `~/.config/directors-gallery/auth.json` (readable only by you), with a copy of itself beside
+  them. The plugin's `headersHelper` runs that copy (`node ~/.config/directors-gallery/cli.mjs headers`), which renews
+  the day-long access token with the refresh token, one renewal at a time, and prints the `Authorization` header. With
+  no sign-in it prints `{}`, and Claude Code falls back to its own OAuth (`/mcp` → Authenticate). The path starts with
+  `~` because Claude Code 2.1 drops a plugin server whose helper has `$HOME` or `${CLAUDE_PLUGIN_ROOT}` in it.
+- **Codex:** OAuth through `codex mcp login`, which keeps its own tokens. Codex 0.166 drops a plugin server that
+  declares OpenAI's `extensions["com.openai"].auth` block, so `mcp.json` has none.
+- **ChatGPT:** its own OAuth.
 
 ### Check it
 
@@ -94,4 +107,5 @@ claude plugin validate .
 ```
 
 The test checks both manifests against their formats and each other, OpenAI's listing limits, and the skills' front
-matter. This repo is published from directors.gallery's main repo, so send changes as issues rather than pull requests.
+matter. The setup command is tested end to end against the site's real sign-in in directors.gallery's main repo. This
+repo is published from there, so send changes as issues rather than pull requests.

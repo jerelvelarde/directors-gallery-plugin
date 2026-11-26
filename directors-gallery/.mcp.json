@@ -3,9 +3,7 @@
     "directors-gallery": {
       "type": "http",
       "url": "https://directors.gallery/mcp",
-      "headers": {
-        "Authorization": "Bearer ${user_config.member_token}"
-      }
+      "headersHelper": "node ~/.config/directors-gallery/cli.mjs headers"
     }
   }
 }

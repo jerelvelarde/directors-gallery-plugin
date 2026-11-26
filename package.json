@@ -1,0 +1,14 @@
+{
+  "name": "directors-gallery",
+  "version": "0.2.0",
+  "description": "Set up the directors.gallery library for your agent: installs the plugin in Claude Code and Codex, signs you in once in the browser, and checks the library answers.",
+  "keywords": ["directors.gallery", "launch film", "product video", "mcp", "claude-code", "codex", "agent"],
+  "homepage": "https://directors.gallery/docs/mcp",
+  "repository": { "type": "git", "url": "git+https://github.com/jerelvelarde/directors-gallery-plugin.git" },
+  "license": "UNLICENSED",
+  "author": "directors.gallery (https://directors.gallery)",
+  "type": "module",
+  "bin": { "directors-gallery": "cli/directors-gallery.mjs" },
+  "files": ["cli/"],
+  "engines": { "node": ">=18" }
+}
