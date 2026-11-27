@@ -18,7 +18,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const VERSION = '0.2.0';
+const VERSION = '0.3.0';
 const MARKETPLACE = 'jerelvelarde/directors-gallery-plugin';
 const PLUGIN = 'directors-gallery@directors-gallery';
 const SERVER = 'directors-gallery';
@@ -181,7 +181,10 @@ async function signIn({ open = true } = {}) {
         }
       });
     });
-  } finally { server.close(); }
+  } finally {
+    server.close();
+    fs.rmSync(PENDING, { force: true }); // this sign-in lived in this process; only --remote needs it kept
+  }
 }
 
 // ── The token: renewing it, and handing it to Claude Code ─────────────────────────────────────────────────────────
@@ -324,6 +327,37 @@ async function status() {
   }
 }
 
+/**
+ * Downloads stills the library linked (its answers print a link beside each one) into a folder, with this machine's
+ * sign-in, for a storyboard the member keeps locally. Only the site's own addresses: the token never goes elsewhere.
+ * The folder gets a .gitignore, because the stills are other people's frames, for study.
+ */
+async function stills() {
+  const [, dir, ...links] = argv.filter(a => !a.startsWith('--') && a !== option('site'));
+  if (!dir || !links.length) throw new Error('Usage: directors-gallery stills <folder> <link> [<link> …]');
+  const auth = await freshAuth();
+  if (!auth) throw new Error('Not signed in on this machine: run `npx -y directors-gallery@latest setup` first, or leave the board’s stills as links.');
+  const site = new URL(auth.site).origin;
+  fs.mkdirSync(dir, { recursive: true });
+  const ignore = path.join(dir, '.gitignore');
+  if (!fs.existsSync(ignore)) fs.writeFileSync(ignore, '# Stills from directors.gallery: other people\'s frames, for study. Keep them out of git and out of anything you publish.\n*\n');
+  let saved = 0;
+  for (const link of links) {
+    let url;
+    try { url = new URL(link); } catch { say(`  Skipped ${link}: not a link.`); continue; }
+    if (url.origin !== site) { say(`  Skipped ${link}: only ${site} links are fetched with your sign-in.`); continue; }
+    const name = url.pathname.split('/').filter(Boolean).slice(-2).join('-').replace(/[^\w.-]+/g, '-');
+    if (!/\.(jpe?g|webp|png)$/i.test(name)) { say(`  Skipped ${link}: not a still.`); continue; }
+    const response = await fetch(url, { headers: { authorization: `Bearer ${auth.access_token}` }, redirect: 'manual' });
+    if (!response.ok) { say(`  Skipped ${link}: the site answered ${response.status}.`); continue; }
+    fs.writeFileSync(path.join(dir, name), Buffer.from(await response.arrayBuffer()));
+    say(`  ${path.join(dir, name)}`);
+    saved++;
+  }
+  say(`Saved ${saved} of ${links.length} stills in ${dir} (git-ignored).`);
+  if (!saved) process.exitCode = 1;
+}
+
 function signout() {
   fs.rmSync(AUTH, { force: true });
   fs.rmSync(PENDING, { force: true });
@@ -339,11 +373,12 @@ const HELP = `directors.gallery ${VERSION}: the directors.gallery library for yo
       --remote                              For a machine without a browser: print the link, finish with signin --callback
   npx directors-gallery signin [--callback <address>]
   npx directors-gallery status              Signed in? Plugin installed? Does the library answer?
+  npx directors-gallery stills <folder> <link>…   Download stills the library linked, for a local storyboard
   npx directors-gallery signout
 
   https://directors.gallery/docs/mcp`;
 
-const COMMANDS = { setup, signin: signinCommand, login: signinCommand, status, signout, logout: signout, headers, help: () => say(HELP), version: () => say(VERSION) };
+const COMMANDS = { setup, signin: signinCommand, login: signinCommand, status, stills, signout, logout: signout, headers, help: () => say(HELP), version: () => say(VERSION) };
 const chosen = COMMANDS[command] ?? COMMANDS.help;
 Promise.resolve(chosen()).catch(error => {
   if (command === 'headers') { process.stdout.write('{}'); return; }

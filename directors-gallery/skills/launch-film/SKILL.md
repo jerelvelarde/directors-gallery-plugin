@@ -19,26 +19,12 @@ approve each step. You look things up, show them the frames, time the moves and 
 
 If the `directors-gallery` tools aren't available, or they answer 401 or 421, run the **connect** skill first.
 
-## Rules that hold everywhere
+## Before you start
 
-- **Frames win over notes.** Most notes are a first pass marked `ai-draft`, and some are wrong. Look at the still
-  (`get_shot`, `get_storyboard`, `get_reference_images`) before you lean on a note. Ask for
-  `review=expert-reviewed` where only checked material will do.
-- **Say how sure each claim is.** Every answer marks its facts as measured, read from the frames, inferred or tagged.
-  Keep that label when you pass a fact on.
-- **Credit the maker** of every film you cite: name the film, the maker and the time, such as "the scroll push in
-  Anthropic's Keep thinking, 0:12". Each answer carries the credit.
-- **The stills are references, not material.** Look at them freely while planning and show them to the person. They
-  belong to the films' makers: never put them, or the films' footage, logos or copy, in anything that ships or gets
-  published. The recipes are re-creations of techniques, so their code is yours to adapt.
-- **Reach isn't craft.** Views sit with each film as reach; audience size and subject drive them. Never present a
-  feature as the reason a film took off. Use reach to decide where to look, not what to copy.
-- **Times are film time.** `check_plan` takes milliseconds from the first frame. Recipes and pieces give frames at
-  24, 30 and 60 fps; read frame counts from their tables rather than converting by hand.
-- **Cite by id.** Every answer names films, shots and pieces by id (`openai-astra-mv01`, `lemma-sb02`). Use the ids,
-  so the next call can pick up where the last one left off.
-- **Show, don't list.** When a step produces stills, a palette or a board, show the person the images rather than
-  describing them.
+Read **best-practices** first if it hasn't been read in this conversation: it holds the rules every answer follows
+(frames win, say how sure, credit the maker, the stills stay out of anything that ships, reach isn't craft) and what to
+say when the library isn't working. Follow **search** for every search. When the person wants the plan as a storyboard,
+a shot list or an animatic, hand it to **storyboard**, which runs the jobs below beat by beat and draws the board.
 
 ## Make it land (before any shot is chosen)
 
@@ -68,7 +54,7 @@ The idea decides whether anyone stops for the film; the jobs below only make it 
 | 04 | Time a transition | `search types=[transition]`, `get_recipe id=… formats=[remotion\|css\|prompt]` | Put the recipe's `key_ms` on the cut: clip start = cut − `key_ms`. Put a hit on the first frame of the new shot, not a frame early. Check the "seen in" stills before committing. |
 | 05 | Prompt a video model | `search_pieces type=move`, `get_piece id=…` | Element, technique, phase, ease and timing in frames are the words the prompt needs. "Recipe: none fits" means write the move from the piece. |
 | 06 | Design the sound | `search_pieces type=sound` (with `film=`, `job=`), `get_piece` | Silence counts as a sound, with its length measured. Each sound links to the beat it sits under. |
-| 07 | Check the draft | `check_plan` | Fix each line it reports, then run it again. |
+| 07 | Check the draft | `check_plan` | Fix each line it reports, then run it again. The **storyboard** skill does this for a whole board. |
 
 For what each of the 17 tools gives and how to ask for it, read `references/tools.md`.
 

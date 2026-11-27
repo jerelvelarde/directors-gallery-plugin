@@ -58,15 +58,19 @@ Turn on developer mode, then Settings → Apps → Create, with `https://directo
 
 ## What's inside
 
-- **launch-film**: the idea first (the promise, five hooks, what reached people, a turn and a payoff), then seven jobs
-  from structure to a checked cut list, and the rules every answer follows: the frames win over the notes, credit the
-  maker, keep the stills out of anything you publish, and reach isn't craft.
-- **connect**: running the setup command, signing in without it, and what 401 and 421 mean. ChatGPT and Codex run it as
-  the plugin's onboarding.
-- The `directors-gallery` MCP server at `https://directors.gallery/mcp`: tools to search the films, look at their
-  stills, plan a structure, build a move and check a draft. `directors-gallery/skills/launch-film/references/tools.md`
-  lists them.
-- The setup command, `cli/directors-gallery.mjs` (the npm package `directors-gallery`, no dependencies).
+Five skills, which load when a conversation needs them:
+
+| Skill | For |
+|---|---|
+| **best-practices** | What the library can and can't do, the rules every answer follows (the frames win over the notes, credit the maker, keep the stills out of anything you publish, reach isn't craft), and what to say when it isn't connected or refuses. Read first. |
+| **search** | Getting the right films, shots, pieces and recipes on the first try: which tool fits, queries in the library's own words, the closed filters, seeing more, and what to do when a search comes back thin. |
+| **launch-film** | Making a film: the idea first (the promise, five hooks, what reached people, a turn and a payoff), then seven jobs from structure to a checked cut list. |
+| **storyboard** | The person's own film as a timed board: every beat with its picture, words, sound and move, a real film's shot or piece behind each decision, checked with `check_plan`, drawn as an animatic page (`index.html`) and `board.md`. |
+| **connect** | The setup command, signing in without it, and what 401 and 421 mean. ChatGPT and Codex run it as the plugin's onboarding. |
+
+Plus the `directors-gallery` MCP server at `https://directors.gallery/mcp` (`directors-gallery/skills/launch-film/references/tools.md`
+lists its tools) and the setup command, `cli/directors-gallery.mjs` (the npm package `directors-gallery`, no
+dependencies), which also downloads a storyboard's stills with your sign-in (`stills`).
 
 The full guide, with the library's real answers, is at https://directors.gallery/docs/mcp.
 

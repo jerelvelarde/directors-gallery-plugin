@@ -1,0 +1,140 @@
+<!doctype html>
+<!--
+  A storyboard from the directors.gallery storyboard skill. Copy this file to storyboard/<slug>/index.html and replace
+  the JSON in <script id="board"> with the film's board; nothing else needs editing. The page draws the animatic
+  (Picture and Sound lanes on one time axis) and a card per beat with its reference. It opens straight from disk.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storyboard</title>
+<style>
+:root{--ground:#101010;--panel:#161616;--line:#262626;--ink:#ededea;--dim:#8f8f8a;--sage:#cad8aa;--sage-2:#d0dcbf;
+  --hook:#cad8aa;--problem:#d9a46b;--intro:#9cc3d9;--reveal:#9cc3d9;--demo:#b8b2e0;--proof:#e0c27a;--turn:#e08a8a;--payoff:#a8d9a0;--ask:#ededea;--cta:#ededea;--end:#ededea;--team:#d0b6e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:40px 16px 80px}
+.wordmark{font-size:15px;font-weight:600;letter-spacing:-.6px;color:var(--dim);margin:0 0 28px}
+h1{font-size:clamp(28px,5vw,44px);font-weight:600;letter-spacing:-.03em;line-height:1.1;margin:0 0 12px}
+.promise{font-size:19px;margin:0 0 6px;max-width:46em}
+.moment{color:var(--dim);margin:0 0 18px;max-width:46em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:13px;color:var(--dim)}
+.chips b{color:var(--ink);font-weight:500}
+h2{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:40px 0 12px}
+.lanes{border:1px solid var(--line);border-radius:12px;padding:14px 14px 10px;background:var(--panel);overflow:hidden}
+.lane{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:10px;margin-bottom:8px}
+.lane span{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.track{position:relative;height:40px;border-radius:6px;background:#0c0c0c}
+.block{position:absolute;top:0;bottom:0;border-right:1px solid var(--ground);padding:4px 6px;overflow:hidden;font-size:11px;line-height:1.25;color:#101010;text-decoration:none;cursor:pointer}
+.block:hover,.block:focus-visible{filter:brightness(1.15);outline:none}
+.cue{position:absolute;top:6px;bottom:6px;width:2px;background:var(--sage)}
+.cue i{position:absolute;left:5px;top:0;font-style:normal;font-size:11px;color:var(--dim);white-space:nowrap}
+.ruler{position:relative;height:16px;margin-left:74px;font-size:11px;color:var(--dim)}
+.ruler i{position:absolute;font-style:normal;transform:translateX(-50%)}
+.beats{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.beat{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column}
+.beat:target{border-color:var(--sage)}
+.still{aspect-ratio:16/9;background:#0c0c0c;display:grid;place-items:center;color:var(--dim);font-size:12px;overflow:hidden}
+.still img{width:100%;height:100%;object-fit:cover;display:block}
+.still a{color:var(--dim)}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px}
+.head{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--dim)}
+.role{color:#101010;border-radius:4px;padding:0 6px;font-weight:500}
+.picture{margin:0}
+.field{margin:0;font-size:13px}
+.field b{display:block;font-size:11px;font-weight:500;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.text{font-weight:500}
+.ref{font-size:12.5px;color:var(--dim);border-top:1px solid var(--line);padding-top:8px}
+.ref a{color:var(--sage-2)}
+.ref code,.field code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
+.evidence{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:999px;padding:0 8px;color:var(--dim)}
+.check{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 16px}
+.check pre{margin:0;white-space:pre-wrap;font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
+.foot{margin-top:40px;font-size:12.5px;color:var(--dim);max-width:60em}
+@media (max-width:560px){.lane{grid-template-columns:58px 1fr;gap:6px}.lane span{font-size:11px}.ruler{margin-left:64px}.block .label{display:none}.cue i{display:none}}
+</style>
+</head>
+<body>
+<main>
+<p class="wordmark">directors.gallery · storyboard</p>
+<h1 id="title"></h1>
+<p class="promise" id="promise"></p>
+<p class="moment" id="moment"></p>
+<ul class="chips" id="spec"></ul>
+<h2>Animatic</h2>
+<div class="lanes"><div class="lane"><span>Picture</span><div class="track" id="picture"></div></div><div class="lane"><span>Sound</span><div class="track" id="sound"></div></div><div class="ruler" id="ruler"></div></div>
+<h2>Beats</h2>
+<div class="beats" id="beats"></div>
+<h2>Checked</h2>
+<div class="check"><pre id="check"></pre></div>
+<p class="foot">The stills are frames from other people’s films, shown as references for directing this one. They belong to the films’ makers: keep them out of anything you publish. Each reference names its film, maker and time.</p>
+</main>
+<script type="application/json" id="board">
+{
+  "title": "Working title",
+  "promise": "What the viewer gets, in 14 words or fewer.",
+  "moment": "The one moment that makes someone go “oh”.",
+  "spec": { "length_s": 30, "format": "16:9", "fps": 30, "voice": "captions, no voice-over" },
+  "beats": [
+    {
+      "n": 1, "start_ms": 0, "end_ms": 2600, "role": "hook",
+      "picture": "What's on screen, in a sentence.",
+      "text": "The words on screen, if any",
+      "sound": "The sound under it",
+      "move": { "recipe": "scroll-push", "start_ms": 1980, "key_ms": 620, "note": "clip start = cut − key_ms" },
+      "refs": [
+        { "id": "claude-02", "film": "Claude", "maker": "Anthropic", "time": "0:09", "what": "the scroll push into the title collage", "still": "stills/claude-s02.jpg", "link": "https://directors.gallery/films/claude" }
+      ],
+      "evidence": "example",
+      "note": "Why this beat is built this way, in one line."
+    }
+  ],
+  "sound": [ { "at_ms": 2600, "cue": "hit on the cut" } ],
+  "check": "Paste check_plan's answer here."
+}
+</script>
+<script>
+const board = JSON.parse(document.getElementById('board').textContent);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const clock = ms => { const s = Math.max(0, ms) / 1000; return `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`; };
+const beats = board.beats ?? [];
+const total = Math.max(board.spec?.length_s * 1000 || 0, ...beats.map(b => b.end_ms || 0), 1);
+const pct = ms => `${(100 * ms / total).toFixed(3)}%`;
+const roleColour = role => `var(--${role}, var(--sage))`;
+document.title = `${board.title} · storyboard`;
+$('title').textContent = board.title;
+$('promise').textContent = board.promise ?? '';
+$('moment').textContent = board.moment ? `The moment: ${board.moment}` : '';
+const spec = board.spec ?? {};
+$('spec').innerHTML = [['Length', spec.length_s ? `${spec.length_s} s` : null], ['Format', spec.format], ['Frame rate', spec.fps ? `${spec.fps} fps` : null], ['Voice', spec.voice], ['Beats', beats.length]]
+  .filter(([, v]) => v != null && v !== '').map(([k, v]) => `<li>${esc(k)} <b>${esc(v)}</b></li>`).join('');
+$('picture').innerHTML = beats.map(b => `<a class="block" href="#beat-${b.n}" style="left:${pct(b.start_ms)};width:${pct(b.end_ms - b.start_ms)};background:${roleColour(b.role)}" title="${esc(`${b.n}. ${b.role} · ${clock(b.start_ms)}–${clock(b.end_ms)} · ${b.picture}`)}"><span class="label">${esc(`${b.n} ${b.role}`)}</span></a>`).join('');
+const cues = board.sound ?? beats.filter(b => b.sound).map(b => ({ at_ms: b.start_ms, cue: b.sound }));
+$('sound').innerHTML = cues.map(c => `<div class="cue" style="left:${pct(c.at_ms)}" title="${esc(`${clock(c.at_ms)} · ${c.cue}`)}"><i>${esc(c.cue)}</i></div>`).join('');
+const step = total > 60000 ? 10000 : 5000;
+$('ruler').innerHTML = Array.from({ length: Math.floor(total / step) + 1 }, (_, k) => `<i style="left:${pct(k * step)}">${clock(k * step).replace(/\.0$/, '')}</i>`).join('');
+const stillOf = r => r?.still ? `<img src="${esc(r.still)}" alt="${esc(`${r.film} ${r.time}: ${r.what ?? ''}`)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Still not downloaded'}))">`
+  : r?.link ? `<a href="${esc(r.link)}">See the still on directors.gallery</a>` : 'No reference: my call';
+$('beats').innerHTML = beats.map(b => {
+  const [lead, ...more] = b.refs ?? [];
+  const move = b.move ? `<p class="field"><b>Move</b><code>${esc(b.move.recipe)}</code>${b.move.start_ms != null ? ` from ${clock(b.move.start_ms)}` : ''}${b.move.key_ms != null ? `, key frame on the cut (${b.move.key_ms} ms in)` : ''}${b.move.note ? ` · ${esc(b.move.note)}` : ''}</p>` : '';
+  const refs = (b.refs ?? []).map(r => `<div><code>${esc(r.id)}</code> · ${esc(r.film)} by ${esc(r.maker)}, ${esc(r.time)}${r.what ? `: ${esc(r.what)}` : ''}${r.link ? ` · <a href="${esc(r.link)}">open</a>` : ''}</div>`).join('');
+  return `<article class="beat" id="beat-${b.n}">
+<div class="still">${stillOf(lead)}</div>
+<div class="body">
+<div class="head"><span><span class="role" style="background:${roleColour(b.role)}">${esc(b.role)}</span> beat ${b.n}</span><span>${clock(b.start_ms)}–${clock(b.end_ms)} · ${((b.end_ms - b.start_ms) / 1000).toFixed(1)} s</span></div>
+<p class="picture">${esc(b.picture)}</p>
+${b.text ? `<p class="field"><b>On screen</b><span class="text">${esc(b.text)}</span></p>` : ''}
+${b.sound ? `<p class="field"><b>Sound</b>${esc(b.sound)}</p>` : ''}
+${move}
+${b.note ? `<p class="field"><b>Why</b>${esc(b.note)}</p>` : ''}
+${refs ? `<div class="ref">${refs}${b.evidence ? `<div><span class="evidence">${esc(b.evidence)}</span></div>` : ''}</div>` : `<div class="ref"><span class="evidence">${esc(b.evidence || 'my call')}</span></div>`}
+</div></article>`;
+}).join('');
+$('check').textContent = board.check || 'Not checked yet: run check_plan on this board.';
+</script>
+</body>
+</html>

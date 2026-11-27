@@ -20,8 +20,13 @@ without the setup command, and what 401 and 421 mean.
 
 ## What's inside
 
+- `best-practices`: what the library can and can't do, the rules every answer follows, and what to say when it isn't
+  working. Read first.
+- `search`: the right tool and query for every search.
 - `launch-film`: the idea first (the promise, five hooks, what reached people, a turn and a payoff), then seven jobs
   from structure to a checked cut list.
+- `storyboard`: your film as a timed board with a real film's shot or piece behind every beat, checked and drawn as an
+  animatic page you open in a browser.
 - `connect`: the setup command, signing in, and checking the connection.
 - The `directors-gallery` MCP server: 17 tools to search, look, plan, build and check.
 
