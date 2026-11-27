@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "directors-gallery",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "The directors.gallery library for your agent: launch films taken apart shot by shot, with their stills, measured structure, story maps and pieces, and 63 motion recipes with timings and code. Plan, reference, time and check your own launch film.",
   "author": {
     "name": "directors.gallery",

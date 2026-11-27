@@ -1,6 +1,10 @@
 # The directors.gallery tools
 
-The members' MCP server has 17 tools. The server's own description gives the library's current counts and version.
+The members' MCP server has 22 tools: the 17 below read the library. The other five (`list_boards`, `get_board`,
+`create_board`, `add_pieces`, `update_board`) keep a Directors Club member's own boards, and work only with the member's
+own token from https://directors.gallery/club/agent; through the plugin's sign-in they refuse and say so, and the
+**storyboard** skill's board is the one to make instead. The server's own description gives the library's current
+counts and version.
 
 ## Find
 

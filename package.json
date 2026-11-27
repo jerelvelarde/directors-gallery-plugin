@@ -1,6 +1,6 @@
 {
   "name": "directors-gallery",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Set up the directors.gallery library for your agent: installs the plugin in Claude Code and Codex, signs you in once in the browser, and checks the library answers.",
   "keywords": [
     "directors.gallery",

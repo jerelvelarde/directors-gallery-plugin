@@ -18,7 +18,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const VERSION = '0.3.0';
+const VERSION = '0.3.1';
 const MARKETPLACE = 'jerelvelarde/directors-gallery-plugin';
 const PLUGIN = 'directors-gallery@directors-gallery';
 const SERVER = 'directors-gallery';
@@ -258,7 +258,7 @@ async function setup() {
       'it signs you in with OAuth by itself. ChatGPT: Settings → Apps → Create, with that address.');
     return;
   }
-  say('1. The plugin (the library’s MCP server, plus the launch-film and connect skills)');
+  say('1. The plugin (the library’s MCP server, plus five skills: best-practices, search, launch-film, storyboard, connect)');
   if (!flag('skip-install')) for (const client of which) (client === 'codex' ? installCodex : installClaude)();
   say('', '2. Signing in');
   if (which.includes('claude')) {
@@ -283,8 +283,9 @@ async function setup() {
   say('', 'Done.', '',
     'For the agent: the plugin’s tools arrive with the next session. Ask the member to start a new one (in Claude Code:',
     '/exit, then `claude`, or a new chat in the app; in Codex: a new chat), then ask what launch film they’re making.',
-    'The launch-film skill says how to use the library: the idea first, then structure, references, moodboard, timing,',
-    'sound and check_plan. If the tools ever answer 401, run `npx -y directors-gallery@latest setup` again.');
+    'Read the best-practices skill first: what the library can and can’t do, and which skill fits. launch-film makes the',
+    'film (the idea first, then structure, references, moodboard, timing, sound and check_plan) and storyboard draws it',
+    'as a timed board. If the tools ever answer 401, run `npx -y directors-gallery@latest setup` again.');
 }
 
 /** Sign-in for a machine whose browser can't reach this one: print the link, then finish with the address it lands on. */

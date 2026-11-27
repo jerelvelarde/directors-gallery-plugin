@@ -28,7 +28,9 @@ without the setup command, and what 401 and 421 mean.
 - `storyboard`: your film as a timed board with a real film's shot or piece behind every beat, checked and drawn as an
   animatic page you open in a browser.
 - `connect`: the setup command, signing in, and checking the connection.
-- The `directors-gallery` MCP server: 17 tools to search, look, plan, build and check.
+- The `directors-gallery` MCP server: 22 tools. 17 read the library, to search, look, plan, build and check. The other
+  5 keep a Directors Club member's own boards, and need the member's own token from https://directors.gallery/club/agent:
+  through this plugin's sign-in they say so and do nothing.
 
 The full guide, with real answers, is at https://directors.gallery/docs/mcp.
 

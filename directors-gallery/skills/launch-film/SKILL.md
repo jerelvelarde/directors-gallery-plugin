@@ -56,7 +56,7 @@ The idea decides whether anyone stops for the film; the jobs below only make it 
 | 06 | Design the sound | `search_pieces type=sound` (with `film=`, `job=`), `get_piece` | Silence counts as a sound, with its length measured. Each sound links to the beat it sits under. |
 | 07 | Check the draft | `check_plan` | Fix each line it reports, then run it again. The **storyboard** skill does this for a whole board. |
 
-For what each of the 17 tools gives and how to ask for it, read `references/tools.md`.
+For what each of the library's 17 tools gives and how to ask for it, read `references/tools.md`.
 
 ## Adapting a recipe
 
